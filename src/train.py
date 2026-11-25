@@ -1,15 +1,21 @@
-import torch
-import torch_directml
+from ultralytics import YOLO
 
-device = torch_directml.device()
+def main():
+    model = YOLO("yolov8n.pt")
 
-print("PyTorch version:", torch.__version__)
-print("CUDA available:", torch.cuda.is_available())
-print("DirectML available:", torch_directml.is_available())
+    results = model.train(
+        data="dataset/data.yaml",
+        epochs=30,
+        imgsz=640,
+        batch=4,
+        device="cpu",
+        workers=0,
+        project="outputs",
+        name="trafficvision_ai",
+        patience=10,
+    )
 
-x = torch.randn(1000, 1000).to(device)
-y = torch.randn(1000, 1000).to(device)
+    print(results)
 
-z = torch.matmul(x, y)
-
-print("GPU computation successful!")
+if __name__ == "__main__":
+    main()
