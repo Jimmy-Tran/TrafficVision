@@ -1,0 +1,7 @@
+ultralytics
+opencv-python
+supervision
+vidgear
+yt-dlp
+torch
+torchvision
